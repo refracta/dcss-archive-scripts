@@ -67,14 +67,15 @@ if (paths.length >= 1 && paths[0] === 'ttyrec') {
             document.body.removeChild(playerDiv);
         };
         document.body.appendChild(playerDiv);
-        player = AsciinemaPlayer.create({url: data, parser: 'ttyrec'}, playerDiv);
+        const seconds = Number(time);
+        // Let the player initialize its WebAssembly driver before playback starts.
+        player = AsciinemaPlayer.create({url: data, parser: 'ttyrec'}, playerDiv, {
+            autoPlay: true,
+            startAt: Number.isFinite(seconds) && seconds > 0 ? seconds : 0
+        });
         player.addEventListener('play', function () {
             playerDiv.appendChild(closeButton);
         });
-        player.play();
-        if (!isNaN(time)) {
-            player.seek(time);
-        }
     }
 
     function handlePlayButtonClick(url, isCompressed, time) {
